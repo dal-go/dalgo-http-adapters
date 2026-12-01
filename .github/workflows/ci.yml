@@ -186,7 +186,7 @@ jobs:
           version: 11.29.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '20.20.2'
+          node-version: '20.0.0'
       - run: echo "OVDB_NODE20=$(command -v node)" >> "$GITHUB_ENV"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -234,7 +234,7 @@ jobs:
           version: 11.29.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '20.20.2'
+          node-version: '20.0.0'
       - run: echo "BIGQUERY_NODE20=$(command -v node)" >> "$GITHUB_ENV"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -460,7 +460,7 @@ jobs:
           version: 11.29.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '20.20.2'
+          node-version: '20.0.0'
       - run: echo "CLICKHOUSE_NODE20=$(command -v node)" >> "$GITHUB_ENV"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:

@@ -109,7 +109,8 @@ function packingWorkspace() {
   // hand-editing any package version. Build source first; packing executes no
   // lifecycle scripts and scratch contains no credentials or node_modules.
   const cliManifest = JSON.parse(readFileSync(join(repository, "node_modules", "@changesets", "cli", "package.json"), "utf8"));
-  assert.equal(cliManifest.version, "3.0.3", "use the installed declared Changesets CLI");
+  const declaredCli = JSON.parse(readFileSync(join(repository, "package.json"), "utf8")).devDependencies?.["@changesets/cli"];
+  assert.equal(cliManifest.version, declaredCli, "use the installed declared Changesets CLI");
   const packed = new Set(packageDirectories);
   const filters = [...packed].flatMap((name) => ["--filter", name === "adapter-runtime" ? "@dalgo/adapter-runtime" : `@dalgo/dalgo2${name}`]);
   // Build declarations for the producer workspace, but never pack or install
