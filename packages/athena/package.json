@@ -44,7 +44,7 @@
     "@dalgo/adapter-runtime": ">=0.1.2 <1.0.0"
   },
   "dependencies": {
-    "@smithy/signature-v4": "5.7.5"
+    "@smithy/signature-v4": "5.7.6"
   },
   "devDependencies": {
     "@dalgo/core": "0.8.1",
