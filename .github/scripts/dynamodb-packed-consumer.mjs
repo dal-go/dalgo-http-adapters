@@ -50,7 +50,9 @@ export async function checkDynamoDBPackedConsumer({ repository, scratch, run, wa
     const compilerOptions = { target: "ES2022", module: "NodeNext", moduleResolution: "NodeNext", lib: ["ES2022", "ESNext.Disposable"], types: ["node"], strict: true, skipLibCheck: false, noUncheckedIndexedAccess: true, exactOptionalPropertyTypes: true, noEmit: true };
     writeFileSync(join(consumer, "tsconfig.json"), JSON.stringify({ compilerOptions, include: ["src/**/*.ts"] }, null, 2) + "\n");
     writeFileSync(join(consumer, "tsconfig.browser.json"), JSON.stringify({ extends: "./tsconfig.json", compilerOptions: { module: "ESNext", moduleResolution: "Bundler", lib: ["ES2022", "DOM"], types: [] }, include: ["browser-src/**/*.ts"] }, null, 2) + "\n");
-    run("npm", ["install", "--strict-peer-deps", "--no-audit", "--no-fund", "--save-exact", "--include=dev", "--registry=https://registry.npmjs.org", archive, core.spec, RUNTIME_SPEC, ...Object.keys(SDK).map(name => `${name}@${SDK_VERSION}`), typescript, nodeTypes], { cwd: consumer, timeout: 180_000 });
+    // Newer util-dynamodb releases can require a newer client. Keep this
+    // consumer on the utility floor declared by lib-dynamodb 3.1136.0.
+    run("npm", ["install", "--strict-peer-deps", "--no-audit", "--no-fund", "--save-exact", "--include=dev", "--registry=https://registry.npmjs.org", archive, core.spec, RUNTIME_SPEC, "@aws-sdk/util-dynamodb@3.996.9", ...Object.keys(SDK).map(name => `${name}@${SDK_VERSION}`), typescript, nodeTypes], { cwd: consumer, timeout: 180_000 });
     const lock = JSON.parse(readFileSync(join(consumer, "package-lock.json"), "utf8"));
     const keys = Object.keys(lock.packages);
     for (const name of ["@dalgo/core", "@dalgo/adapter-runtime"]) assert.equal(keys.filter(key => key.endsWith(`node_modules/${name}`)).length, 1, `one installed identity for ${name}`);
