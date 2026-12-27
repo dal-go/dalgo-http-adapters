@@ -4,6 +4,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"reflect"
 
@@ -41,9 +42,9 @@ func values(body []byte) ([]string, error) {
 	}
 	return out, nil
 }
-func run() error {
+func run(in io.Reader, out io.Writer) error {
 	var inputs []input
-	if err := json.NewDecoder(os.Stdin).Decode(&inputs); err != nil {
+	if err := json.NewDecoder(in).Decode(&inputs); err != nil {
 		return err
 	}
 	for index, in := range inputs {
@@ -67,10 +68,10 @@ func run() error {
 			return fmt.Errorf("released TugQL string parity failed")
 		}
 	}
-	return json.NewEncoder(os.Stdout).Encode(map[string]any{"synthetic": true, "cases": len(inputs), "parser": "github.com/dal-go/dalgo v0.95.2", "protocol": "openvaultdb-go v0.26.2", "providerRequests": 0})
+	return json.NewEncoder(out).Encode(map[string]any{"synthetic": true, "cases": len(inputs), "parser": "github.com/dal-go/dalgo v0.95.2", "protocol": "openvaultdb-go v0.26.2", "providerRequests": 0})
 }
 func main() {
-	if err := run(); err != nil {
+	if err := run(os.Stdin, os.Stdout); err != nil {
 		fmt.Fprintln(os.Stderr, "native YAML parity failed:", err)
 		os.Exit(1)
 	}
