@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Amazon Redshift Data API adapter for DALgo TypeScript",
   "type": "module",
-  "packageManager": "pnpm@11.29.0",
+  "packageManager": "pnpm@11.29.1",
   "sideEffects": false,
   "exports": {
     ".": {
