@@ -3,7 +3,7 @@
   "version": "0.2.1",
   "description": "Bounded read-only native Typesense HTTP adapter for DALgo TypeScript",
   "type": "module",
-  "packageManager": "pnpm@11.29.0",
+  "packageManager": "pnpm@11.29.1",
   "sideEffects": false,
   "exports": {
     ".": {
