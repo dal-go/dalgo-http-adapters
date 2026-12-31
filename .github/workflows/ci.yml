@@ -50,7 +50,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     container:
-      image: node:24.23.0-bookworm@sha256:9a870218441ce75f25e49dff2ab2a8eefd47004b77da810b4b51986adf4cffcc
+      image: node:24.24.0-bookworm@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
       options: --memory=8g --memory-swap=8g --cpus=2 --pids-limit=128
     strategy:
       fail-fast: false
@@ -68,7 +68,7 @@ jobs:
           version: 12.31.0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24.23.0'
+          node-version: '24.24.0'
           cache: pnpm
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -194,7 +194,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: actions/setup-go@v6
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
           cache-dependency-path: .github/fixtures/ovdb-yaml-parity/go.sum
       - run: pnpm --filter @dalgo/ovdb check
       - name: Verify native YAML string parity with the released Go parser

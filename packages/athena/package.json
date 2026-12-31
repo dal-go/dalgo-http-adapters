@@ -44,17 +44,17 @@
     "@dalgo/adapter-runtime": ">=0.1.2 <1.0.0"
   },
   "dependencies": {
-    "@smithy/signature-v4": "5.7.6"
+    "@smithy/signature-v4": "5.8.0"
   },
   "devDependencies": {
     "@dalgo/core": "0.8.1",
     "@dalgo/adapter-runtime": "workspace:^",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@eslint/js": "10.0.1",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "esbuild": "0.28.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0",
+    "typescript-eslint": "8.79.0",
     "vitest": "5.1.2"
   },
   "repository": {
